@@ -12,6 +12,8 @@ static void show(const char *title, const char *format, va_list arguments)
 
 void report_error(const char *format, ...)
 {
+	if (nl_isstartup())
+		return; /* a dialog during Ndless's installation crashes it when it is closed */
 	va_list arguments;
 	va_start(arguments, format);
 	show("nTheme " NTHEME_VERSION " - error", format, arguments);
